@@ -1,0 +1,9 @@
+{
+  "name": "ExtensionRange",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/Charlisim/valheim-extension-range",
+  "description": "Shows how far a crafting station reaches while you place its improvements, even from a basement. Client only.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2333"
+  ]
+}

@@ -6,15 +6,17 @@ Un mod de BepInEx para Valheim que muestra hasta dónde llega una estación de t
 
 El mod es solo de cliente. Dibuja líneas en tu pantalla y no envía nada por la red. El servidor no lo necesita y quien no lo tenga no nota nada.
 
-Compilado contra Valheim 1.0.32 y BepInExPack Valheim 5.4.23. La versión 1.0.0 todavía no se ha probado en partida. Si algo falla, [abre una incidencia](../../issues).
+Compilado contra Valheim 1.0.32 y BepInExPack Valheim 5.4.23. Todavía no se ha probado en partida. Si algo falla, [abre una incidencia](../../issues).
 
 ## Qué muestra
 
-Con el martillo en la mano, selecciona una mejora de cualquier estación: banco de trabajo, forja, caldero, mesa de artesano, forja negra, mesa de galdr, etc. Cada estación de ese tipo a menos de 30 m recibe:
+Con el martillo en la mano, selecciona una mejora de cualquier estación: banco de trabajo, forja, caldero, mesa de artesano, forja negra, mesa de galdr, etc. La estación más cercana de ese tipo recibe:
 
 - **Un anillo grueso.** La zona donde la mejora conecta, a la altura exacta a la que estás construyendo. Si no hay anillo, esa altura queda fuera de alcance.
 - **Una esfera tenue.** El alcance completo de la estación.
 - **Un color.** Verde si la pieza conectaría con esa estación donde está ahora. Naranja si queda demasiado lejos.
+
+Las demás estaciones de ese tipo a menos de 30 m solo reciben un anillo fino y tenue, para que una base llena de bancos de trabajo siga siendo legible. La más cercana es la estación a la que el juego conecta la mejora.
 
 El juego mide la distancia entre la estación y la mejora en línea recta y en 3D. Una planta más abajo, el alcance hacia los lados es menor que al nivel de la estación, y el anillo muestra exactamente cuánto queda.
 
@@ -52,6 +54,7 @@ El archivo es `BepInEx/config/com.csimon.extensionrange.cfg`. El juego lo crea e
 | `ShowSphere` | `true` | Dibuja la esfera completa, no solo el anillo a la altura de construcción. |
 | `SeeThroughWalls` | `true` | Dibuja las líneas por encima de paredes y suelos. |
 | `SearchDistance` | `30` | Distancia en metros a la que busca estaciones desde la pieza. |
+| `OtherStationsOpacity` | `0.2` | Cuánto se ven las estaciones que no son la más cercana. `0` las oculta. |
 | `InRange` | verde | Color cuando la pieza conectaría. |
 | `OutOfRange` | naranja | Color cuando la pieza queda lejos. |
 

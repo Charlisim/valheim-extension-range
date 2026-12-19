@@ -6,15 +6,17 @@ A BepInEx mod for Valheim that shows how far a crafting station reaches while yo
 
 The mod is client only. It draws lines on your screen and sends nothing over the network. The server does not need it, and players without it notice nothing.
 
-Built against Valheim 1.0.32 and BepInExPack Valheim 5.4.23. Version 1.0.0 has not been play-tested yet. Please [open an issue](../../issues) if something looks wrong.
+Built against Valheim 1.0.32 and BepInExPack Valheim 5.4.23. It has not been play-tested yet. Please [open an issue](../../issues) if something looks wrong.
 
 ## What it shows
 
-Hold the hammer and select an improvement for any station: workbench, forge, cauldron, artisan table, black forge, galdr table, and so on. Every station of that type within 30 m gets:
+Hold the hammer and select an improvement for any station: workbench, forge, cauldron, artisan table, black forge, galdr table, and so on. The nearest station of that type gets:
 
 - **A thick ring.** The area where the improvement connects, at the exact height you are building at. No ring means that height is out of reach.
 - **A faint sphere.** The full reach of the station.
 - **A color.** Green if the piece would connect to that station where it is now. Orange if it is too far.
+
+Other stations of that type within 30 m only get a thin, faint ring, so a base full of workbenches stays readable. The nearest station is the one the game connects the improvement to.
 
 The game measures the distance between the station and the improvement in a straight line in 3D. One floor down, the reach to the sides is shorter than at the station's own level, and the ring shows exactly how much is left.
 
@@ -52,6 +54,7 @@ The file is `BepInEx/config/com.csimon.extensionrange.cfg`. The game creates it 
 | `ShowSphere` | `true` | Draws the full sphere, not only the ring at the build height. |
 | `SeeThroughWalls` | `true` | Draws the lines on top of walls and floors. |
 | `SearchDistance` | `30` | How far from the piece to look for stations, in meters. |
+| `OtherStationsOpacity` | `0.2` | How visible the stations that are not the nearest one are. `0` hides them. |
 | `InRange` | green | Color when the piece would connect. |
 | `OutOfRange` | orange | Color when the piece is too far. |
 

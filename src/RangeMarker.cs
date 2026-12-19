@@ -26,9 +26,10 @@ namespace ExtensionRange
             }
         }
 
-        public void Show(Vector3 center, float reach, float? buildHeight, bool showSphere, Color color)
+        public void Show(Vector3 center, float reach, float? buildHeight, bool showSphere, Color color, float widthScale)
         {
             _root.SetActive(true);
+            _ring.startWidth = _ring.endWidth = RingWidth * widthScale;
 
             // The slice is empty when the build height is above or below the whole sphere.
             float dy = buildHeight.HasValue ? buildHeight.Value - center.y : reach;
